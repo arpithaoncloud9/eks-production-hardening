@@ -1,0 +1,54 @@
+app:
+  name: aws-3tier-app
+  namespace: aws-3tier-dev
+  environment: dev
+
+image:
+  repository: 120300897885.dkr.ecr.us-east-1.amazonaws.com/aws-3tier-app
+  tag: latest
+  pullPolicy: Always
+
+replicaCount: 2
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 3000
+  nodePort: 30080
+
+resources:
+  requests:
+    cpu: "50m"
+    memory: "64Mi"
+  limits:
+    cpu: "200m"
+    memory: "128Mi"
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilization: 70
+
+database:
+  host: "aws-3tier-db.ch2zz9lqvp9c.us-east-1.rds.amazonaws.com"
+  port: "3306"
+  name: "appdb"
+  user: "admin"
+  secretName: "aws-3tier-secrets"
+  secretKey: "db_password"
+
+aws:
+  region: "us-east-1"
+  serviceAccountName: "app-service-account"
+
+probes:
+  liveness:
+    path: /health
+    initialDelaySeconds: 30
+    periodSeconds: 10
+    failureThreshold: 3
+  readiness:
+    path: /health
+    initialDelaySeconds: 15
+    periodSeconds: 5
+    failureThreshold: 3
