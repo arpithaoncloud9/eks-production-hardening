@@ -11,8 +11,9 @@ env:
   TF_VERSION: 1.7.5
 
 permissions:
-  contents: read
-  pull-requests: write
+ id-token: write
+ contents: read
+  
 
 jobs:
   # =========================================================
@@ -31,8 +32,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: arn:aws:iam::120300897885:role/aws-3tier-github-actions-role
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Setup Terraform
@@ -110,8 +110,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: arn:aws:iam::120300897885:role/aws-3tier-github-actions-role
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Setup Terraform
@@ -181,8 +180,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: arn:aws:iam::120300897885:role/aws-3tier-github-actions-role
           aws-region: us-east-1
 
       - name: Login to Amazon ECR
@@ -224,8 +222,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: arn:aws:iam::120300897885:role/aws-3tier-github-actions-role
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Get EKS cluster name
@@ -301,8 +298,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: arn:aws:iam::120300897885:role/aws-3tier-github-actions-role
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Wait for pods to stabilize
